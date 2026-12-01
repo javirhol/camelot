@@ -4,20 +4,36 @@
 (function () {
   const modal = document.getElementById('modal');
   const modalImg = document.getElementById('modal-img');
-  document.querySelectorAll('.thumb').forEach(t => {
+  const thumbs = [...document.querySelectorAll('.thumb')];
+  let current = 0;
+
+  function show(index) {
+    current = (index + thumbs.length) % thumbs.length;
+    modalImg.src = thumbs[current].dataset.full;
+    modalImg.alt = thumbs[current].getAttribute('aria-label');
+  }
+
+  thumbs.forEach((t, i) => {
     t.addEventListener('click', () => {
-      modalImg.src = t.dataset.full;
-      modalImg.alt = t.getAttribute('aria-label');
+      show(i);
       modal.classList.add('open');
     });
   });
   modal.addEventListener('click', () => modal.classList.remove('open'));
+  modal.querySelector('.modal-prev').addEventListener('click', e => { e.stopPropagation(); show(current - 1); });
+  modal.querySelector('.modal-next').addEventListener('click', e => { e.stopPropagation(); show(current + 1); });
+
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    else if (e.key === 'ArrowRight') show(current + 1);
+  });
 })();
 
 // ═══════════════════════════════
 // TRAILER POPUP
 // ═══════════════════════════════
-const trailerSrc = document.getElementById('trailerIframe').src;
+const trailerSrc = document.getElementById('trailerIframe').dataset.src;
 let trailerHideTimer = 0;
 
 function openTrailerModal() {
@@ -31,8 +47,8 @@ function openTrailerModal() {
 function closeTrailerModal() {
   const modal = document.getElementById('trailerModal');
   const iframe = document.getElementById('trailerIframe');
-  if (!modal || modal.style.display === 'none') return;
-  iframe.src = '';
+  if (modal.style.display !== 'flex') return;
+  iframe.removeAttribute('src');
   modal.style.opacity = '0';
   trailerHideTimer = setTimeout(() => { modal.style.display = 'none'; }, 300);
 }

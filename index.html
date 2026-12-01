@@ -90,7 +90,11 @@
 
 </div>
 
-<div id="modal"><div id="modal-img-wrap"><img id="modal-img" src="" alt=""></div></div>
+<div id="modal">
+  <button type="button" class="modal-nav modal-prev" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="modal-img-wrap"><img id="modal-img" src="" alt=""></div>
+  <button type="button" class="modal-nav modal-next" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
 
 <!-- ===== TRAILER POPUP ===== -->
 <div id="trailerModal">
@@ -98,7 +102,7 @@
     <div class="trailer-ratio">
       <iframe
         id="trailerIframe"
-        src="https://www.youtube.com/embed/d_VBQgxHLhI?autoplay=1&mute=0&rel=0&modestbranding=1"
+        data-src="https://www.youtube.com/embed/d_VBQgxHLhI?autoplay=1&mute=0&rel=0&modestbranding=1"
         allow="autoplay; fullscreen; picture-in-picture"
         allowfullscreen>
       </iframe>
